@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "4.27",
+	"Category": "",
+	"Description": "A third-person collection game built with Unreal Engine 4",
+	"Modules": [
+		{
+			"Name": "CollectTheGems",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine",
+				"UMG"
+			]
+		}
+	],
+	"Plugins": [],
+	"TargetPlatforms": [
+		"LinuxNoEditor",
+		"Linux",
+		"WindowsNoEditor",
+		"Windows"
+	]
+}

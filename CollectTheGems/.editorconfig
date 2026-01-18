@@ -1,0 +1,47 @@
+# EditorConfig for CollectTheGems UE4 Project
+# https://editorconfig.org
+
+root = true
+
+# All files
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# C++ files
+[*.{h,cpp,hpp,c,cc,cxx}]
+indent_style = tab
+indent_size = 4
+
+# C# files (Build scripts)
+[*.cs]
+indent_style = tab
+indent_size = 4
+
+# Shell scripts
+[*.sh]
+indent_style = tab
+indent_size = 4
+
+# INI files (Unreal config files)
+[*.ini]
+indent_style = tab
+indent_size = 4
+
+# JSON files
+[*.{json,uproject}]
+indent_style = tab
+indent_size = 4
+
+# Markdown files
+[*.md]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = false
+
+# YAML files
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2

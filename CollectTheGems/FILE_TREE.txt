@@ -1,0 +1,441 @@
+CollectTheGems/ - Complete UE4 C++ Project Structure
+===========================================================
+
+CollectTheGems/
+│
+├── PROJECT FILES
+│   ├── CollectTheGems.uproject          # Unreal Engine project file
+│   ├── .gitignore                       # Git ignore rules for UE4
+│   └── .editorconfig                    # Editor configuration
+│
+├── DOCUMENTATION
+│   ├── README.md                        # Main documentation
+│   ├── QUICKSTART.md                    # 5-minute quick start guide
+│   ├── BUILD_GUIDE.md                   # Build system documentation
+│   ├── API_REFERENCE.md                 # Complete C++ API reference
+│   ├── PROJECT_SUMMARY.md               # Project overview & summary
+│   ├── CHECKLIST.md                     # Setup checklist
+│   └── FILE_TREE.txt                    # This file
+│
+├── BUILD AUTOMATION SCRIPTS
+│   ├── setup.sh                         # Generate project files
+│   ├── build.sh                         # Compile C++ code
+│   ├── run.sh                           # Launch the game
+│   ├── package.sh                       # Package for distribution
+│   └── verify.sh                        # Verify setup & prerequisites
+│
+├── Config/                              # CONFIGURATION FILES
+│   ├── DefaultEngine.ini                # Engine settings
+│   │   ├── Rendering configuration
+│   │   ├── Physics settings
+│   │   ├── Collision profiles
+│   │   └── Game mode assignment
+│   ├── DefaultGame.ini                  # Game settings
+│   │   ├── Project metadata
+│   │   ├── Packaging configuration
+│   │   └── Build settings
+│   ├── DefaultInput.ini                 # Input bindings
+│   │   ├── Action mappings (Jump, Interact)
+│   │   ├── Axis mappings (Movement, Camera)
+│   │   └── Mouse/keyboard settings
+│   └── DefaultEditor.ini                # Editor settings
+│       └── Default map configuration
+│
+├── Content/                             # GAME CONTENT
+│   ├── Maps/                            # Level maps (created in editor)
+│   │   └── MainLevel.umap               # Main game level (user creates)
+│   ├── Blueprints/                      # Blueprint assets
+│   └── UI/                              # UI widgets
+│
+├── Source/                              # C++ SOURCE CODE
+│   ├── CollectTheGems.Target.cs         # Game build target
+│   ├── CollectTheGemsEditor.Target.cs   # Editor build target
+│   │
+│   └── CollectTheGems/                  # Main game module
+│       ├── CollectTheGems.Build.cs      # Module build configuration
+│       ├── CollectTheGems.h             # Module header
+│       ├── CollectTheGems.cpp           # Module implementation
+│       │
+│       ├── Public/                      # Public header files
+│       │   ├── CollectTheGemsGameMode.h # Game mode class
+│       │   │   ├── Tracks collectibles
+│       │   │   ├── Manages win condition
+│       │   │   └── Handles level restart
+│       │   │
+│       │   ├── CollectTheGemsCharacter.h # Player character class
+│       │   │   ├── Third-person camera
+│       │   │   ├── Movement system
+│       │   │   ├── Jump functionality
+│       │   │   └── Collection logic
+│       │   │
+│       │   ├── Collectible.h            # Collectible item class
+│       │   │   ├── Rotation animation
+│       │   │   ├── Float animation
+│       │   │   ├── Overlap detection
+│       │   │   └── Collection effects
+│       │   │
+│       │   └── CollectTheGemsHUD.h      # HUD class
+│       │       ├── Crosshair rendering
+│       │       ├── Score display
+│       │       └── Win message
+│       │
+│       └── Private/                     # Implementation files
+│           ├── CollectTheGemsGameMode.cpp
+│           ├── CollectTheGemsCharacter.cpp
+│           ├── Collectible.cpp
+│           └── CollectTheGemsHUD.cpp
+│
+├── Binaries/                            # COMPILED BINARIES (generated)
+│   └── Linux/
+│       ├── CollectTheGems               # Game executable
+│       └── *.so                         # Shared libraries
+│
+├── Intermediate/                        # INTERMEDIATE BUILD FILES (generated)
+│   └── Build/
+│       ├── Linux/
+│       └── ...                          # Temporary build artifacts
+│
+├── Saved/                               # SAVED DATA (generated)
+│   ├── Logs/                            # Log files
+│   │   └── CollectTheGems.log
+│   ├── Config/                          # Runtime configuration
+│   └── Crashes/                         # Crash reports
+│
+└── Package/                             # PACKAGED BUILDS (generated)
+    └── LinuxNoEditor/
+        └── CollectTheGems/
+            ├── Binaries/Linux/
+            │   └── CollectTheGems       # Standalone executable
+            ├── Content/Paks/
+            │   └── *.pak                # Compressed game content
+            └── Engine/                  # Required engine files
+
+
+FILE SUMMARY
+============
+
+Total Project Files:
+  - C++ Source Files: 10 (.h and .cpp)
+  - Build Configuration: 3 (.Build.cs, .Target.cs)
+  - Configuration Files: 4 (.ini files)
+  - Shell Scripts: 5 (.sh files)
+  - Documentation: 7 (.md files)
+  - Project Files: 3 (.uproject, .gitignore, .editorconfig)
+
+TOTAL: 32+ files
+
+
+SCRIPT DESCRIPTIONS
+===================
+
+setup.sh:
+  - Detects UE4 installation path
+  - Generates project files (Makefiles, IDE projects)
+  - Validates project structure
+  - Creates necessary symlinks
+  Usage: ./setup.sh
+
+build.sh:
+  - Compiles C++ source code using UnrealBuildTool
+  - Supports multiple configurations (Debug, Development, Shipping)
+  - Incremental and clean build options
+  - Shows compilation progress
+  Usage: ./build.sh [--config <Config>] [--clean] [--shipping]
+
+run.sh:
+  - Launches the compiled game
+  - Supports windowed/fullscreen modes
+  - Custom resolution options
+  - Map selection
+  Usage: ./run.sh [--windowed] [--fullscreen] [--resolution W H]
+
+package.sh:
+  - Cooks game content
+  - Packages for distribution
+  - Creates standalone build
+  - Archives to output directory
+  Usage: ./package.sh [--shipping] [--output <Path>]
+
+verify.sh:
+  - Checks UE4 installation
+  - Validates prerequisites
+  - Verifies project structure
+  - Reports build status
+  Usage: ./verify.sh
+
+
+C++ CLASS DESCRIPTIONS
+======================
+
+ACollectTheGemsGameMode (GameMode):
+  - Inherits from: AGameModeBase
+  - Manages game state and progression
+  - Tracks collected vs total collectibles
+  - Implements win condition
+  - Handles level restart
+  Key Methods:
+    - OnCollectibleCollected()
+    - GetCollectedCount()
+    - GetTotalCollectibles()
+    - HasWon()
+
+ACollectTheGemsCharacter (Player):
+  - Inherits from: ACharacter
+  - Player-controlled third-person character
+  - WASD movement with mouse look
+  - Jump functionality
+  - Collection sphere for detecting items
+  Components:
+    - CameraBoom (USpringArmComponent)
+    - FollowCamera (UCameraComponent)
+    - CollectionSphere (USphereComponent)
+  Key Methods:
+    - MoveForward(), MoveRight()
+    - OnInteract()
+    - SetupPlayerInputComponent()
+
+ACollectible (Item):
+  - Inherits from: AActor
+  - Collectible gem that can be picked up
+  - Continuous rotation animation
+  - Floating up/down animation
+  - Auto-collection on overlap
+  Components:
+    - MeshComponent (UStaticMeshComponent)
+    - CollisionSphere (USphereComponent)
+  Properties:
+    - RotationSpeed (90°/s)
+    - FloatAmplitude (20 units)
+    - FloatSpeed (2.0x)
+  Key Methods:
+    - Collect()
+    - IsCollected()
+    - Tick()
+
+ACollectTheGemsHUD (UI):
+  - Inherits from: AHUD
+  - Displays game information on screen
+  - Canvas-based rendering
+  Displays:
+    - Crosshair (center)
+    - Gem counter (top-left)
+    - Win message (when complete)
+    - Restart notification
+  Key Methods:
+    - DrawHUD()
+
+
+CONFIGURATION DETAILS
+=====================
+
+DefaultEngine.ini:
+  - Game mode: CollectTheGemsGameMode
+  - Default map: /Game/Maps/MainLevel
+  - Rendering: Anti-aliasing, no motion blur
+  - Physics: Standard UE4 settings
+  - Collision: Standard profiles
+
+DefaultInput.ini:
+  Actions:
+    - Jump: Space, Gamepad A
+    - Interact: E, Gamepad X
+  Axes:
+    - MoveForward: W/S, Gamepad Left Y
+    - MoveRight: A/D, Gamepad Left X
+    - Turn: Mouse X, Gamepad Right X
+    - LookUp: Mouse Y, Gamepad Right Y
+
+DefaultGame.ini:
+  - Project name: Collect The Gems
+  - Version: 1.0.0.0
+  - Packaging: Development/Shipping configs
+  - Compression: Enabled
+  - Maps to cook: MainLevel
+
+
+BUILD CONFIGURATIONS
+====================
+
+Debug:
+  - Optimization: None
+  - Debug Symbols: Full
+  - Use Case: Deep debugging
+  - Binary Size: Largest
+  - Performance: Slowest
+
+DebugGame:
+  - Optimization: Minimal
+  - Debug Symbols: Partial
+  - Use Case: Game debugging
+  - Binary Size: Large
+
+Development (Default):
+  - Optimization: Moderate
+  - Debug Symbols: Partial
+  - Use Case: Daily development
+  - Binary Size: Medium
+  - Performance: Good
+
+Shipping:
+  - Optimization: Maximum
+  - Debug Symbols: None
+  - Use Case: Final release
+  - Binary Size: Smallest
+  - Performance: Best
+
+
+COMMAND-LINE WORKFLOW
+=====================
+
+Initial Setup:
+  1. export UE4_ROOT="$HOME/UnrealEngine"
+  2. cd CollectTheGems
+  3. ./verify.sh
+  4. ./setup.sh
+  5. ./build.sh
+  6. Create level in editor (first time only)
+  7. ./run.sh --windowed
+
+Daily Development:
+  1. Edit C++ code
+  2. ./build.sh
+  3. ./run.sh --windowed
+  4. Test changes
+  5. Repeat
+
+Release Build:
+  1. ./build.sh --clean --shipping
+  2. ./run.sh --fullscreen (test)
+  3. ./package.sh --shipping
+  4. Distribute Package/ directory
+
+
+DOCUMENTATION SUMMARY
+=====================
+
+README.md (Main):
+  - Complete project documentation
+  - Prerequisites and setup
+  - Build instructions
+  - Run and package instructions
+  - Troubleshooting guide
+  - Development tips
+
+QUICKSTART.md:
+  - 5-minute setup guide
+  - Step-by-step instructions
+  - Common workflows
+  - Quick troubleshooting
+
+BUILD_GUIDE.md:
+  - Build system architecture
+  - Script reference
+  - Build configurations
+  - Advanced options
+  - CI/CD integration
+
+API_REFERENCE.md:
+  - Complete C++ API docs
+  - Class descriptions
+  - Method signatures
+  - Usage examples
+  - Code patterns
+
+PROJECT_SUMMARY.md:
+  - Project overview
+  - File structure
+  - Feature list
+  - Technical specs
+  - Customization guide
+
+CHECKLIST.md:
+  - Setup checklist
+  - Verification steps
+  - Testing checklist
+  - Troubleshooting steps
+
+
+GAME FEATURES
+=============
+
+Movement:
+  - WASD keyboard movement
+  - Mouse look camera
+  - Gamepad support
+  - Smooth character rotation
+
+Actions:
+  - Jump (Space/Gamepad A)
+  - Interact (E/Gamepad X)
+  - Auto-collection on overlap
+
+Collectibles:
+  - 10 gems to collect
+  - Rotating animation
+  - Floating animation
+  - Sound/particle effects
+
+Progression:
+  - Real-time score tracking
+  - HUD display
+  - Win condition (all collected)
+  - Automatic level restart
+
+HUD:
+  - Crosshair
+  - Gem counter
+  - Win message
+  - Restart notification
+
+
+TECHNICAL SPECIFICATIONS
+=========================
+
+Engine: Unreal Engine 4.27
+Language: C++17
+Platform: Linux (primary), Windows (compatible)
+Build System: UnrealBuildTool
+Module Dependencies:
+  - Core, CoreUObject, Engine
+  - InputCore
+  - UMG, Slate, SlateCore
+
+Requirements:
+  - CPU: Quad-core 2.5 GHz+
+  - RAM: 16 GB minimum, 32 GB recommended
+  - GPU: DirectX 11/12 compatible
+  - Disk: 20 GB free space
+  - Compiler: Clang 10.0.1+ or GCC 9.3+
+
+
+QUICK REFERENCE
+===============
+
+Build Commands:
+  ./setup.sh                      # Generate project files
+  ./build.sh                      # Build (Development)
+  ./build.sh --shipping           # Build (Shipping)
+  ./build.sh --clean              # Clean build
+  ./verify.sh                     # Verify setup
+
+Run Commands:
+  ./run.sh                        # Run game
+  ./run.sh --windowed             # Windowed mode
+  ./run.sh --fullscreen           # Fullscreen
+  ./run.sh --resolution 1920 1080 # Custom resolution
+
+Package Commands:
+  ./package.sh                    # Package (Development)
+  ./package.sh --shipping         # Package (Shipping)
+  ./package.sh --output ~/Builds  # Custom output
+
+File Locations:
+  Binary: Binaries/Linux/CollectTheGems
+  Logs: Saved/Logs/CollectTheGems.log
+  Config: Config/*.ini
+  Source: Source/CollectTheGems/
+  Package: Package/LinuxNoEditor/
+
+
+END OF FILE TREE
+================
